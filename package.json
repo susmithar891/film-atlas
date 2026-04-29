@@ -1,0 +1,17 @@
+{
+  "name": "film-atlas",
+  "private": true,
+  "description": "Monorepo: movie catalog API and local SQLite datasets",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node scripts/ensure-movies-sqlite.mjs && npm start -w reel-catalog",
+    "dev": "npm run dev -w reel-catalog",
+    "build-db": "node ./scripts/run-build-db.mjs",
+    "test": "npm test -w reel-catalog"
+  }
+}
